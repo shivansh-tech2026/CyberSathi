@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CyberSathi</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+<header>
+  <strong>CyberSathi</strong>
+  <span>Digital safety checkup</span>
+  <button id="theme">Theme</button>
+  <button id="lang">Hindi / English</button>
+</header>
+
+<nav id="nav">
+  <button data-page="home">Dashboard</button>
+  <button data-page="check">Checkup</button>
+  <button data-page="tools">Safety tools</button>
+  <button data-page="learn">Awareness</button>
+  <button data-page="history">History</button>
+</nav>
+
+<main>
+  <!-- H-5: status bar moved to top of main, role=alert for assertive error announcement -->
+  <p id="status" role="alert" aria-live="assertive" hidden></p>
+
+  <section id="home">
+    <p class="eyebrow">YOUR PERSONAL DIGITAL SAFETY COMPANION</p>
+    <h1>How safe is your digital life?</h1>
+    <p>Assess your habits, understand your risks and take practical steps to stay safer online.</p>
+    <button data-page="check">Start safety checkup</button>
+    <div id="result" aria-live="polite"></div>
+  </section>
+
+  <section id="check" hidden>
+    <h1>Digital safety checkup</h1>
+    <p>Answer based on your current habits. Unsure counts as No.</p>
+    <div class="actions">
+      <button id="safe">Safe demo</button>
+      <button id="risky">Risky demo</button>
+      <button id="reset">Reset</button>
+    </div>
+    <form id="assessment">
+      <div id="questions"></div>
+      <button>Calculate safety score</button>
+    </form>
+  </section>
+
+  <section id="tools" hidden>
+    <h1>Offline safety tools</h1>
+    <article>
+      <h2>Password strength</h2>
+      <p>Use a sample password, never your real password. Analysis stays in this browser.</p>
+      <input id="password" type="password" autocomplete="off" maxlength="256" placeholder="Sample password">
+      <p id="strength" aria-live="polite"></p>
+    </article>
+    <article>
+      <h2>URL warning signs</h2>
+      <p>No links are visited. Results cannot prove safety.</p>
+      <input id="url" maxlength="2048" placeholder="https://example.test">
+      <button id="urlcheck">Analyze</button>
+      <p id="urlresult"></p>
+    </article>
+    <article>
+      <h2>Scam message awareness</h2>
+      <p>Use fictional messages only. Do not enter private information.</p>
+      <textarea id="message" maxlength="2000" placeholder="Sample message"></textarea>
+      <button id="msgcheck">Check warning signs</button>
+      <p id="msgresult"></p>
+    </article>
+  </section>
+
+  <section id="learn" hidden>
+    <h1>Cyber awareness</h1>
+    <article>
+      <h2>Protect your accounts</h2>
+      <p>Use unique passwords and enable two-factor authentication. Never share OTPs or UPI PINs.</p>
+      <h2>Recognize scams</h2>
+      <p>Verify unexpected requests using official contact details. Avoid opening suspicious links.</p>
+      <h2>Quick quiz</h2>
+      <p>A message asks for your OTP to verify a refund. What should you do?</p>
+      <button id="wrong">Share OTP</button>
+      <button id="right">Refuse and verify independently</button>
+      <p id="quizresult" aria-live="polite"></p>
+    </article>
+  </section>
+
+  <section id="history" hidden>
+    <h1>Assessment history</h1>
+    <button id="clear">Delete local history</button>
+    <div id="records"></div>
+  </section>
+</main>
+
+<!-- footer: removed mojibake character, clean plain text -->
+<footer>Educational tool &mdash; Self-reported risk estimates, not a security certification. No external scanning.</footer>
+
+</body>
+</html>
